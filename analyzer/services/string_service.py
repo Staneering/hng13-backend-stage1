@@ -2,8 +2,6 @@ from django.db import IntegrityError
 from analyzer.models import AnalyzedString
 from analyzer.utils import text_analysis as ta
 
-import logging
-logger = logging.getLogger(__name__)
 
 class DuplicateStringError(Exception):
     """Raised when a string with the same SHA-256 hash already exists in the DB."""

@@ -7,9 +7,6 @@ from .serializers import StringInputSerializer, StringReadSerializer
 from .models import StringRecord
 from .services import string_service, nlp_parser
 
-import logging
-logger = logging.getLogger(__name__)
-from rest_framework.response import Response
 
 def error_response(message, code, status_code):
     """Unified error response format"""
