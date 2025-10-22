@@ -1,1 +1,1 @@
-web: gunicorn string_analyzer_api.wsgi
+web: gunicorn core.wsgi
