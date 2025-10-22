@@ -12,22 +12,30 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 
-
-import environ
 import os
-
-env = environ.Env(
-    DEBUG=(bool, False)
-)
-
-environ.Env.read_env(os.path.join(BASE_DIR, ".env"))
-
-SECRET_KEY = env("SECRET_KEY")
-DEBUG = env("DEBUG")
-DATABASE_URL = env("DATABASE_URL", default="sqlite:///db.sqlite3")
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Simple .env loader to avoid external dependencies
+dotenv_path = BASE_DIR / ".env"
+if dotenv_path.exists():
+    with open(dotenv_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if "=" in line:
+                key, val = line.split("=", 1)
+                key = key.strip()
+                val = val.strip().strip('\'"')
+                if key not in os.environ:
+                    os.environ[key] = val
+
+# Read configuration from environment
+SECRET_KEY = os.environ.get("SECRET_KEY", "")
+DEBUG = os.environ.get("DEBUG", "False").lower() in ("1", "true", "yes")
+DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///db.sqlite3")
 
 
 # Quick-start development settings - unsuitable for production
